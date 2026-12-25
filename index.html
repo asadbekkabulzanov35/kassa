@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kassa — Kirimlar hisobi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1>Kassa</h1>
+      <input id="date" type="date" aria-label="Sana">
+      <button class="clear-btn" id="clearAll" type="button">Tozalash</button>
+    </header>
+
+    <form id="entryForm">
+      <label class="sr-only" for="amount">Summani kiriting</label>
+      <input id="amount" type="number" min="1" step="1" placeholder="Summani kiriting (₸)" required>
+      <div class="methods" role="group" aria-label="To'lov turi">
+        <button class="method active" type="button" data-method="Kaspi">Kaspi</button>
+        <button class="method" type="button" data-method="Naqd">Naqd</button>
+      </div>
+      <button class="submit-btn" type="submit">Tasdiqlash</button>
+      <p class="hint" id="hint" aria-live="polite">To‘lov turini tanlang va summani kiriting.</p>
+    </form>
+
+    <section class="columns">
+      <div class="ledger">
+        <div class="ledger-head"><span>Kaspi</span><strong id="kaspiTotal">0 ₸</strong></div>
+        <ul id="kaspiList" class="history"></ul>
+      </div>
+      <div class="ledger">
+        <div class="ledger-head"><span>Naqd</span><strong id="cashTotal">0 ₸</strong></div>
+        <ul id="cashList" class="history"></ul>
+      </div>
+    </section>
+
+    <footer class="grand-total">
+      <span>Umumiy jami</span>
+      <strong id="grandTotal">0 ₸</strong>
+    </footer>
+    <p class="footnote">Ma’lumotlar ushbu brauzerda saqlanadi.</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
